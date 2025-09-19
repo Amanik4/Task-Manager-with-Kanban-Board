@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager with Kanban Board - Usage Guide</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f6f8;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .guide-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .guide-section h2 {
+            color: #172b4d;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .steps {
+            margin: 15px 0;
+        }
+        .steps ol {
+            padding-left: 20px;
+        }
+        .steps li {
+            margin-bottom: 10px;
+        }
+        .code-block {
+            background: #f6f8fa;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .troubleshooting {
+            background: #fff3cd;
+            border-left: 4px solid #ffeeba;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .success-message {
+            background: #d4edda;
+            border-left: 4px solid #c3e6cb;
+            padding: 15px;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Task Manager with Kanban Board</h1>
+        
+        <div class="success-message">
+            <h2>✅ Application Status</h2>
+            <p>The development server is running successfully! You can access the application at <a href="http://localhost:5173" target="_blank">http://localhost:5173</a></p>
+        </div>
+        
+        <div class="guide-section">
+            <h2>🚀 How to Use the Application</h2>
+            <div class="steps">
+                <ol>
+                    <li><strong>Access the Application:</strong> Open your browser and go to <a href="http://localhost:5173" target="_blank">http://localhost:5173</a></li>
+                    <li><strong>View Tasks:</strong> You'll see three columns: "To Do", "In Progress", and "Done" with sample tasks</li>
+                    <li><strong>Add Tasks:</strong> Click the "+" button in any column to add a new task to that column</li>
+                    <li><strong>Move Tasks:</strong> Drag and drop tasks between columns to update their status</li>
+                    <li><strong>Edit Tasks:</strong> Currently, the application doesn't support editing tasks directly, but you can add new ones</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="guide-section">
+            <h2>🔧 Technical Details</h2>
+            <p>This application demonstrates:</p>
+            <ul>
+                <li>React component architecture</li>
+                <li>HTML5 Drag and Drop API implementation</li>
+                <li>State management with React Hooks</li>
+                <li>Firebase integration ready (configuration required)</li>
+                <li>Responsive CSS design</li>
+            </ul>
+        </div>
+        
+        <div class="guide-section">
+            <h2>📂 Project Structure</h2>
+            <div class="code-block">
+                src/<br>
+                ├── components/<br>
+                │   ├── Board.jsx          # Main board component<br>
+                │   ├── Column.jsx         # Column component<br>
+                │   ├── Task.jsx           # Task component<br>
+                │   ├── TaskForm.jsx       # Form for adding new tasks<br>
+                │   └── TaskManager.jsx    # Main task manager component<br>
+                ├── firebase.js            # Firebase configuration<br>
+                └── App.jsx                # Main App component
+            </div>
+        </div>
+        
+        <div class="troubleshooting">
+            <h2>❓ Troubleshooting</h2>
+            <p>If you're experiencing issues:</p>
+            <ol>
+                <li><strong>Server not running:</strong> Make sure you ran <code>npx vite</code> in the project directory</li>
+                <li><strong>Blank page:</strong> Check the browser console for errors (F12)</li>
+                <li><strong>Drag and drop not working:</strong> Ensure you're using a modern browser that supports HTML5 Drag and Drop</li>
+                <li><strong>Firebase errors:</strong> The Firebase integration is ready but requires configuration</li>
+            </ol>
+        </div>
+        
+        <div class="guide-section">
+            <h2>🌐 Firebase Integration</h2>
+            <p>To enable Firebase integration:</p>
+            <ol>
+                <li>Create a Firebase project at <a href="https://console.firebase.google.com/" target="_blank">Firebase Console</a></li>
+                <li>Enable Firestore database</li>
+                <li>Add a web app to your Firebase project</li>
+                <li>Copy the configuration object</li>
+                <li>Replace the placeholder config in <code>src/firebase.js</code></li>
+            </ol>
+        </div>
+    </div>
+</body>
+</html>

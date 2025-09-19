@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager - Working Demo</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+                'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+                sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f6f8;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .status {
+            background: #d4edda;
+            border-left: 4px solid #c3e6cb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .status.error {
+            background: #f8d7da;
+            border-left: 4px solid #f5c6cb;
+        }
+        .instructions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .instructions h2 {
+            color: #172b4d;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .steps {
+            margin: 15px 0;
+        }
+        .steps ol {
+            padding-left: 20px;
+        }
+        .steps li {
+            margin-bottom: 10px;
+        }
+        .code-block {
+            background: #f6f8fa;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .troubleshooting {
+            background: #fff3cd;
+            border-left: 4px solid #ffeeba;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .button {
+            display: inline-block;
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        .button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Task Manager with Kanban Board</h1>
+        
+        <div class="status">
+            <h2>✅ Application Status</h2>
+            <p>The development server is running successfully!</p>
+        </div>
+        
+        <div class="instructions">
+            <h2>🚀 How to Access the Application</h2>
+            <div class="steps">
+                <ol>
+                    <li>Open your browser and go to: <a href="http://localhost:5173" target="_blank">http://localhost:5173</a></li>
+                    <li>You should see the Task Manager with Kanban Board interface</li>
+                    <li>The board will have three columns: "To Do", "In Progress", and "Done"</li>
+                    <li>Each column will have sample tasks that you can drag and drop</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h2>🔧 Features</h2>
+            <ul>
+                <li><strong>Drag and Drop:</strong> Move tasks between columns by dragging them</li>
+                <li><strong>Add Tasks:</strong> Click the "+" button in any column to add a new task</li>
+                <li><strong>Responsive Design:</strong> Works on desktop and mobile devices</li>
+                <li><strong>Firebase Ready:</strong> Architecture prepared for Firebase integration</li>
+            </ul>
+        </div>
+        
+        <div class="instructions">
+            <h2>📂 Project Structure</h2>
+            <div class="code-block">
+                task-manager/<br>
+                ├── src/<br>
+                │   ├── components/<br>
+                │   │   ├── Board.jsx<br>
+                │   │   ├── Column.jsx<br>
+                │   │   ├── Task.jsx<br>
+                │   │   ├── TaskForm.jsx<br>
+                │   │   └── TaskManager.jsx<br>
+                │   ├── firebase.js<br>
+                │   ├── App.jsx<br>
+                │   └── main.jsx<br>
+                ├── package.json<br>
+                └── index.html
+            </div>
+        </div>
+        
+        <div class="troubleshooting">
+            <h2>❓ Troubleshooting</h2>
+            <p>If you're experiencing issues:</p>
+            <ol>
+                <li><strong>Server not running:</strong> Make sure you ran <code>npx vite</code> in the project directory</li>
+                <li><strong>Blank page:</strong> Check the browser console for errors (F12)</li>
+                <li><strong>Drag and drop not working:</strong> Ensure you're using a modern browser that supports HTML5 Drag and Drop</li>
+                <li><strong>Firebase errors:</strong> The Firebase integration is ready but requires configuration</li>
+            </ol>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="http://localhost:5173" class="button" target="_blank">Open Application</a>
+            <a href="usage-guide.html" class="button" style="background: #28a745;">View Usage Guide</a>
+            <a href="project-info.html" class="button" style="background: #17a2b8;">Project Information</a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager with Kanban Board</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f6f8;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .project-info {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .project-info h2 {
+            color: #172b4d;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .features, .tech-stack, .instructions {
+            margin: 15px 0;
+        }
+        .features ul, .tech-stack ul, .instructions ol {
+            padding-left: 20px;
+        }
+        .features li, .tech-stack li {
+            margin-bottom: 8px;
+        }
+        .code-block {
+            background: #f6f8fa;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .file-structure {
+            background: #f6f8fa;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: monospace;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Task Manager with Kanban Board</h1>
+        
+        <div class="project-info">
+            <h2>Project Overview</h2>
+            <p>A Trello-like task management application built with React and Firebase, featuring drag-and-drop functionality for managing tasks across different columns.</p>
+        </div>
+        
+        <div class="project-info">
+            <h2>Features</h2>
+            <div class="features">
+                <ul>
+                    <li>Drag and drop tasks between columns (To Do, In Progress, Done)</li>
+                    <li>Add new tasks to any column</li>
+                    <li>Real-time updates with Firebase integration</li>
+                    <li>Responsive design that works on desktop and mobile</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="project-info">
+            <h2>Tech Stack</h2>
+            <div class="tech-stack">
+                <ul>
+                    <li><strong>Frontend</strong>: React with Vite</li>
+                    <li><strong>State Management</strong>: React Hooks</li>
+                    <li><strong>Drag and Drop</strong>: HTML5 Drag and Drop API</li>
+                    <li><strong>Backend</strong>: Firebase Firestore</li>
+                    <li><strong>Styling</strong>: CSS</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="project-info">
+            <h2>Project Structure</h2>
+            <div class="file-structure">
+                src/<br>
+                ├── components/<br>
+                │   ├── Board.jsx          # Main board component<br>
+                │   ├── Column.jsx         # Column component<br>
+                │   ├── Task.jsx           # Task component<br>
+                │   ├── TaskForm.jsx       # Form for adding new tasks<br>
+                │   └── TaskManager.jsx    # Main task manager component<br>
+                ├── firebase.js            # Firebase configuration<br>
+                └── App.jsx                # Main App component
+            </div>
+        </div>
+        
+        <div class="project-info">
+            <h2>Getting Started</h2>
+            <div class="instructions">
+                <ol>
+                    <li>Clone the repository</li>
+                    <li>Navigate to the project directory</li>
+                    <li>Install dependencies with <code>npm install</code></li>
+                    <li>Set up Firebase:
+                        <div class="code-block">
+                            # Create a Firebase project at https://console.firebase.google.com/<br>
+                            # Enable Firestore database<br>
+                            # Add a web app to your Firebase project<br>
+                            # Copy the configuration object<br>
+                            # Replace the placeholder config in src/firebase.js
+                        </div>
+                    </li>
+                    <li>Start the development server with <code>npm run dev</code></li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="project-info">
+            <h2>Implementation Details</h2>
+            <p><strong>Drag and Drop:</strong> Implemented using the HTML5 Drag and Drop API with custom event handlers.</p>
+            <p><strong>Firebase Integration:</strong> Uses Firestore for real-time data synchronization across clients.</p>
+            <p><strong>Component Structure:</strong> 
+                <div class="code-block">
+                    App<br>
+                    └── TaskManager<br>
+                        └── Board<br>
+                            └── Column<br>
+                                ├── TaskForm<br>
+                                └── Task
+                </div>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

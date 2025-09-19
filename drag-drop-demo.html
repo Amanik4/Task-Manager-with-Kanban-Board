@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drag and Drop Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f6f8;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .demo-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .columns {
+            display: flex;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .column {
+            flex: 1;
+            background-color: #ebecf0;
+            border-radius: 8px;
+            padding: 15px;
+            min-height: 300px;
+        }
+        .column h2 {
+            margin-top: 0;
+            color: #172b4d;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+        .task {
+            background-color: white;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 10px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            text-align: left;
+            cursor: grab;
+        }
+        .task:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        .task:active {
+            cursor: grabbing;
+        }
+        .explanation {
+            background: #e1f5fe;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 20px;
+        }
+        .code-block {
+            background: #f6f8fa;
+            border-radius: 4px;
+            padding: 15px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Drag and Drop Implementation Demo</h1>
+        
+        <div class="demo-container">
+            <h2>Kanban Board Demo</h2>
+            <p>Drag tasks between columns to see the drag and drop functionality in action:</p>
+            
+            <div class="columns">
+                <div class="column" id="todo">
+                    <h2>To Do</h2>
+                    <div class="task" draggable="true">Task 1: Create project structure</div>
+                    <div class="task" draggable="true">Task 2: Implement drag and drop</div>
+                </div>
+                
+                <div class="column" id="inprogress">
+                    <h2>In Progress</h2>
+                    <div class="task" draggable="true">Task 3: Add Firebase integration</div>
+                </div>
+                
+                <div class="column" id="done">
+                    <h2>Done</h2>
+                    <div class="task" draggable="true">Task 4: Set up development environment</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="demo-container">
+            <h2>How It Works</h2>
+            
+            <div class="explanation">
+                <h3>1. Making Elements Draggable</h3>
+                <p>Tasks are made draggable by setting the <code>draggable</code> attribute to <code>true</code>:</p>
+                <div class="code-block">
+                    &lt;div class="task" draggable="true"&gt;Task content&lt;/div&gt;
+                </div>
+            </div>
+            
+            <div class="explanation">
+                <h3>2. Handling Drag Start</h3>
+                <p>When dragging starts, we store data about the dragged element:</p>
+                <div class="code-block">
+                    const handleDragStart = (e) => {<br>
+                    &nbsp;&nbsp;e.dataTransfer.setData('taskId', task.id);<br>
+                    &nbsp;&nbsp;e.dataTransfer.setData('sourceColumnId', columnId);<br>
+                    &nbsp;&nbsp;e.target.style.opacity = '0.5';<br>
+                    };
+                </div>
+            </div>
+            
+            <div class="explanation">
+                <h3>3. Handling Drag Over</h3>
+                <p>On the drop target, we prevent the default behavior to allow dropping:</p>
+                <div class="code-block">
+                    const handleDragOver = (e) => {<br>
+                    &nbsp;&nbsp;e.preventDefault();<br>
+                    };
+                </div>
+            </div>
+            
+            <div class="explanation">
+                <h3>4. Handling Drop</h3>
+                <p>When an element is dropped, we retrieve the stored data and process the move:</p>
+                <div class="code-block">
+                    const handleDrop = (e) => {<br>
+                    &nbsp;&nbsp;e.preventDefault();<br>
+                    &nbsp;&nbsp;const taskId = e.dataTransfer.getData('taskId');<br>
+                    &nbsp;&nbsp;const sourceColumnId = e.dataTransfer.getData('sourceColumnId');<br>
+                    &nbsp;&nbsp;// Move task from sourceColumnId to current column<br>
+                    &nbsp;&nbsp;moveTask(taskId, column.id, sourceColumnId);<br>
+                    };
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple drag and drop implementation for demo
+        document.addEventListener('DOMContentLoaded', () => {
+            const tasks = document.querySelectorAll('.task');
+            const columns = document.querySelectorAll('.column');
+            
+            // Add drag start event listeners to tasks
+            tasks.forEach(task => {
+                task.addEventListener('dragstart', (e) => {
+                    e.dataTransfer.setData('text/plain', e.target.textContent);
+                    e.target.style.opacity = '0.5';
+                });
+                
+                task.addEventListener('dragend', (e) => {
+                    e.target.style.opacity = '1';
+                });
+            });
+            
+            // Add drag over and drop event listeners to columns
+            columns.forEach(column => {
+                column.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                });
+                
+                column.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    const taskText = e.dataTransfer.getData('text/plain');
+                    
+                    // Create new task element
+                    const newTask = document.createElement('div');
+                    newTask.className = 'task';
+                    newTask.draggable = true;
+                    newTask.textContent = taskText;
+                    newTask.addEventListener('dragstart', (e) => {
+                        e.dataTransfer.setData('text/plain', e.target.textContent);
+                        e.target.style.opacity = '0.5';
+                    });
+                    newTask.addEventListener('dragend', (e) => {
+                        e.target.style.opacity = '1';
+                    });
+                    
+                    // Add to column
+                    column.appendChild(newTask);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
